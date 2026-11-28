@@ -3,7 +3,7 @@ import os
 from generate_page import generate_page
 
 
-def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, basepath):
 
     for root, dirs, files in os.walk(dir_path_content):
         for file in files:
@@ -18,4 +18,4 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
                 if not os.path.exists(dest_file_dir):
                     os.makedirs(dest_file_dir)
 
-                generate_page(content_file_path, template_path, dest_file_path)
+                generate_page(content_file_path, template_path, dest_file_path, basepath)
